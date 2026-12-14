@@ -1,98 +1,164 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useState } from "react";
+import { ScrollView, StyleSheet, TextInput } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+import { ThemedText } from "@/components/themed-text";
+import { ThemedView } from "@/components/themed-view";
+import { MaxContentWidth, Spacing } from "@/constants/theme";
+import { PrimaryButton } from "@/features/call/components/buttons";
+import { InCallModal } from "@/features/call/components/in-call-modal";
+import { IncomingCallModal } from "@/features/call/components/incoming-call-modal";
+import { UserRow } from "@/features/call/components/user-row";
+import { CallStatus } from "@/features/call/types";
+import { useCall } from "@/features/call/use-call";
+import { useTheme } from "@/hooks/use-theme";
 
 export default function HomeScreen() {
+  const theme = useTheme();
+  const call = useCall();
+  const [name, setName] = useState("");
+  const inCall = call.status === "calling" || call.status === "in-call";
+
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
+        <ScrollView
+          style={styles.scroll}
+          contentContainerStyle={styles.scrollContent}
+          keyboardShouldPersistTaps="handled"
+        >
+          <ThemedText type="subtitle">Calls</ThemedText>
+          <ThemedText themeColor="textSecondary">
+            Join with a name, then tap someone who is online to start a voice
+            call.
           </ThemedText>
-        </ThemedView>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+          <ThemedText type="small" themeColor="textSecondary">
+            Signaling: {call.signalingUrl}
+          </ThemedText>
+          <StatusLine status={call.status} connected={Boolean(call.selfId)} />
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+          {call.error ? (
+            <ThemedView type="backgroundElement" style={styles.banner}>
+              <ThemedText type="small">{call.error}</ThemedText>
+            </ThemedView>
+          ) : null}
 
-        {Platform.OS === 'web' && <WebBadge />}
+          {!call.selfId ? (
+            <ThemedView type="backgroundElement" style={styles.card}>
+              <TextInput
+                value={name}
+                onChangeText={setName}
+                placeholder="Your name"
+                placeholderTextColor={theme.textSecondary}
+                autoCapitalize="words"
+                returnKeyType="join"
+                onSubmitEditing={() => call.register(name)}
+                style={[
+                  styles.input,
+                  { color: theme.text, borderColor: theme.backgroundSelected },
+                ]}
+              />
+              <PrimaryButton
+                label="Join"
+                disabled={call.status === "disconnected"}
+                onPress={() => call.register(name)}
+              />
+            </ThemedView>
+          ) : (
+            <ThemedView type="backgroundElement" style={styles.card}>
+              <ThemedText type="smallBold">
+                Online as {call.selfName}
+              </ThemedText>
+              {call.users.length === 0 ? (
+                <ThemedText type="small" themeColor="textSecondary">
+                  Waiting for someone else to join from another phone.
+                </ThemedText>
+              ) : (
+                call.users.map((user) => (
+                  <UserRow
+                    key={user.id}
+                    user={user}
+                    disabled={inCall || user.inCall}
+                    onCall={() => call.startCall(user)}
+                  />
+                ))
+              )}
+            </ThemedView>
+          )}
+        </ScrollView>
       </SafeAreaView>
+
+      <IncomingCallModal
+        visible={call.status === "incoming"}
+        name={call.incoming?.name ?? "Someone"}
+        onAccept={call.acceptCall}
+        onDecline={call.rejectCall}
+      />
+
+      <InCallModal
+        visible={inCall}
+        status={call.status}
+        peerName={call.peerName}
+        muted={call.muted}
+        onMute={call.toggleMute}
+        onHangUp={call.hangUp}
+      />
     </ThemedView>
   );
+}
+
+type StatusLineProps = {
+  status: CallStatus;
+  connected: boolean;
+};
+
+function StatusLine({ status, connected }: StatusLineProps) {
+  const label =
+    status === "disconnected"
+      ? "Signaling server offline"
+      : status === "connecting"
+        ? "Connecting…"
+        : connected
+          ? "Online"
+          : "Connected — join to appear in the list";
+
+  return <ThemedText type="smallBold">{label}</ThemedText>;
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    justifyContent: "center",
+    flexDirection: "row",
   },
   safeArea: {
     flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
     maxWidth: MaxContentWidth,
+    width: "100%",
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
+  scroll: {
     flex: 1,
+  },
+  scrollContent: {
     paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
+    paddingBottom: Spacing.four,
     gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
+  },
+  card: {
     borderRadius: Spacing.four,
+    padding: Spacing.three,
+    gap: Spacing.three,
+  },
+  banner: {
+    borderRadius: Spacing.three,
+    padding: Spacing.three,
+  },
+  input: {
+    borderWidth: 1,
+    borderRadius: Spacing.three,
+    paddingHorizontal: Spacing.three,
+    paddingVertical: Spacing.two,
+    fontSize: 16,
   },
 });
