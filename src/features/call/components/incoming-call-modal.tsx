@@ -9,7 +9,7 @@ import { DangerButton, PrimaryButton } from './buttons';
 
 type IncomingCallModalProps = {
   visible: boolean;
-  name: string;
+  name: string | null;
   onAccept: () => void;
   onDecline: () => void;
 };
@@ -26,11 +26,17 @@ export function IncomingCallModal({
     <Modal visible={visible} animationType="fade" transparent>
       <View style={[styles.modalBackdrop, { backgroundColor: theme.overlay }]}>
         <ThemedView type="backgroundElement" style={styles.incomingCard}>
-          <ThemedText type="subtitle">{name}</ThemedText>
-          <ThemedText themeColor="textSecondary">is calling you</ThemedText>
+          {name ? (
+            <ThemedText type="subtitle" raw>
+              {name}
+            </ThemedText>
+          ) : (
+            <ThemedText type="subtitle" message="someone" />
+          )}
+          <ThemedText themeColor="textSecondary" message="is_calling_you" />
           <View style={styles.incomingActions}>
-            <DangerButton label="Decline" onPress={onDecline} />
-            <PrimaryButton label="Accept" onPress={onAccept} />
+            <DangerButton label="decline" onPress={onDecline} />
+            <PrimaryButton label="accept" onPress={onAccept} />
           </View>
         </ThemedView>
       </View>

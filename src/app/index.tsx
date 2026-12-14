@@ -1,5 +1,6 @@
+import { Link } from "expo-router";
 import { useState } from "react";
-import { ScrollView, StyleSheet, TextInput } from "react-native";
+import { ScrollView, StyleSheet, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { ThemedText } from "@/components/themed-text";
@@ -12,8 +13,10 @@ import { UserRow } from "@/features/call/components/user-row";
 import { CallStatus } from "@/features/call/types";
 import { useCall } from "@/features/call/use-call";
 import { useTheme } from "@/hooks/use-theme";
+import { useTranslation } from "@/i18n";
 
 export default function HomeScreen() {
+  const t = useTranslation();
   const theme = useTheme();
   const call = useCall();
   const [name, setName] = useState("");
@@ -27,20 +30,29 @@ export default function HomeScreen() {
           contentContainerStyle={styles.scrollContent}
           keyboardShouldPersistTaps="handled"
         >
-          <ThemedText type="subtitle">Calls</ThemedText>
-          <ThemedText themeColor="textSecondary">
-            Join with a name, then tap someone who is online to start a voice
-            call.
-          </ThemedText>
+          <View style={styles.header}>
+            <ThemedText type="subtitle" message="calls" />
+            <Link href="./settings" accessibilityRole="link">
+              <ThemedText type="linkPrimary" message="settings" />
+            </Link>
+          </View>
+          <ThemedText themeColor="textSecondary" message="join_with_name" />
 
-          <ThemedText type="small" themeColor="textSecondary">
-            Signaling: {call.signalingUrl}
-          </ThemedText>
+          <ThemedText
+            type="small"
+            themeColor="textSecondary"
+            message="signaling_url"
+            values={{ 0: call.signalingUrl }}
+          />
           <StatusLine status={call.status} connected={Boolean(call.selfId)} />
 
           {call.error ? (
             <ThemedView type="backgroundElement" style={styles.banner}>
-              <ThemedText type="small">{call.error}</ThemedText>
+              <ThemedText
+                type="small"
+                message={call.error.message}
+                values={call.error.values}
+              />
             </ThemedView>
           ) : null}
 
@@ -49,7 +61,7 @@ export default function HomeScreen() {
               <TextInput
                 value={name}
                 onChangeText={setName}
-                placeholder="Your name"
+                placeholder={t("your_name")}
                 placeholderTextColor={theme.textSecondary}
                 autoCapitalize="words"
                 returnKeyType="join"
@@ -60,20 +72,24 @@ export default function HomeScreen() {
                 ]}
               />
               <PrimaryButton
-                label="Join"
+                label="join"
                 disabled={call.status === "disconnected"}
                 onPress={() => call.register(name)}
               />
             </ThemedView>
           ) : (
             <ThemedView type="backgroundElement" style={styles.card}>
-              <ThemedText type="smallBold">
-                Online as {call.selfName}
-              </ThemedText>
+              <ThemedText
+                type="smallBold"
+                message="online_as"
+                values={{ 0: call.selfName }}
+              />
               {call.users.length === 0 ? (
-                <ThemedText type="small" themeColor="textSecondary">
-                  Waiting for someone else to join from another phone.
-                </ThemedText>
+                <ThemedText
+                  type="small"
+                  themeColor="textSecondary"
+                  message="waiting_for_someone"
+                />
               ) : (
                 call.users.map((user) => (
                   <UserRow
@@ -91,7 +107,7 @@ export default function HomeScreen() {
 
       <IncomingCallModal
         visible={call.status === "incoming"}
-        name={call.incoming?.name ?? "Someone"}
+        name={call.incoming?.name ?? null}
         onAccept={call.acceptCall}
         onDecline={call.rejectCall}
       />
@@ -116,14 +132,14 @@ type StatusLineProps = {
 function StatusLine({ status, connected }: StatusLineProps) {
   const label =
     status === "disconnected"
-      ? "Signaling server offline"
+      ? "signaling_offline"
       : status === "connecting"
-        ? "Connecting…"
+        ? "connecting"
         : connected
-          ? "Online"
-          : "Connected — join to appear in the list";
+          ? "online"
+          : "connected_join_list";
 
-  return <ThemedText type="smallBold">{label}</ThemedText>;
+  return <ThemedText type="smallBold" message={label} />;
 }
 
 const styles = StyleSheet.create({
@@ -139,6 +155,12 @@ const styles = StyleSheet.create({
   },
   scroll: {
     flex: 1,
+  },
+  header: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: Spacing.two,
   },
   scrollContent: {
     paddingHorizontal: Spacing.four,

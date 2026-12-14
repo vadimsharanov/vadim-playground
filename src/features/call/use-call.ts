@@ -10,7 +10,20 @@ import {
 import { io, type Socket } from "socket.io-client";
 
 import type { CallStatus, IncomingCall, PresenceUser } from "@/features/call/types";
+import { type AppMessage, t } from "@/i18n";
 import { getSignalingUrl } from "@/lib/signaling-url";
+import { isMessageId, type MessageId } from "@/locales/message-id";
+
+function messageError(message: MessageId, values?: AppMessage["values"]): AppMessage {
+  return { message, values };
+}
+
+function causeError(cause: unknown, fallback: MessageId): AppMessage {
+  if (cause instanceof Error && isMessageId(cause.message)) {
+    return { message: cause.message };
+  }
+  return { message: fallback };
+}
 
 async function requestAndroidMicrophone() {
   if (Platform.OS !== "android") {
@@ -20,19 +33,19 @@ async function requestAndroidMicrophone() {
   const granted = await PermissionsAndroid.request(
     PermissionsAndroid.PERMISSIONS.RECORD_AUDIO,
     {
-      title: "Microphone",
-      message: "Used so the other person can hear you on calls.",
-      buttonPositive: "OK",
-      buttonNegative: "Cancel",
+      title: t("microphone"),
+      message: t("microphone_usage"),
+      buttonPositive: t("ok"),
+      buttonNegative: t("cancel"),
     },
   );
   if (granted === PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN) {
     throw new Error(
-      "Microphone is blocked. Enable it in Settings → Apps → vadim-playground → Permissions.",
+      "microphone_blocked",
     );
   }
   if (granted !== PermissionsAndroid.RESULTS.GRANTED) {
-    throw new Error("Microphone permission was denied.");
+    throw new Error("microphone_denied");
   }
 }
 
@@ -53,7 +66,7 @@ export function useCall() {
   const [incoming, setIncoming] = useState<IncomingCall | null>(null);
   const [peerName, setPeerName] = useState<string | null>(null);
   const [muted, setMuted] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<AppMessage | null>(null);
   const [signalingUrl] = useState(getSignalingUrl);
 
   const stopLocalStream = useCallback(() => {
@@ -172,7 +185,7 @@ export function useCall() {
         if (peerId) {
           socketRef.current?.emit("hangup", { to: peerId });
         }
-        setError("The call ended unexpectedly.");
+        setError(messageError("call_ended"));
         resetCallState();
       }
     });
@@ -203,7 +216,10 @@ export function useCall() {
     socket.on("connect_error", () => {
       setStatus("disconnected");
       setError(
-        `Could not reach the signaling server at ${signalingUrl}. Start it with bun run signaling.`,
+        messageError(
+          "could_not_reach_signaling",
+          { signalingUrl },
+        ),
       );
     });
 
@@ -214,7 +230,7 @@ export function useCall() {
     });
 
     socket.on("register-failed", () => {
-      setError("Enter a name so people know who is calling.");
+      setError(messageError("enter_name"));
     });
 
     socket.on("users", (nextUsers: PresenceUser[]) => {
@@ -246,11 +262,7 @@ export function useCall() {
             sdp: pc.localDescription?.toJSON(),
           });
         } catch (cause) {
-          setError(
-            cause instanceof Error
-              ? cause.message
-              : "Could not start the call.",
-          );
+          setError(causeError(cause, "could_not_start_call"));
           socket.emit("hangup", { to: from });
           resetCallState();
         }
@@ -258,15 +270,15 @@ export function useCall() {
     );
 
     socket.on("call-rejected", () => {
-      setError("The other person declined the call.");
+      setError(messageError("call_declined"));
       resetCallState();
     });
 
     socket.on("call-failed", ({ reason }: { reason: string }) => {
       setError(
-        reason === "busy"
-          ? "That person is already in a call."
-          : "That person is no longer online.",
+        messageError(
+          reason === "busy" ? "person_in_call" : "person_offline",
+        ),
       );
       resetCallState();
     });
@@ -293,11 +305,7 @@ export function useCall() {
             sdp: pc.localDescription?.toJSON(),
           });
         } catch (cause) {
-          setError(
-            cause instanceof Error
-              ? cause.message
-              : "Could not answer the call.",
-          );
+          setError(causeError(cause, "could_not_answer_call"));
           socket.emit("hangup", { to: from });
           resetCallState();
         }
@@ -349,7 +357,7 @@ export function useCall() {
   const register = useCallback(async (name: string) => {
     const trimmed = name.trim();
     if (!trimmed) {
-      setError("Enter a name so people know who is calling.");
+      setError(messageError("enter_name"));
       return;
     }
     try {
@@ -357,11 +365,7 @@ export function useCall() {
       await requestAndroidMicrophone();
       socketRef.current?.emit("register", { name: trimmed });
     } catch (cause) {
-      setError(
-        cause instanceof Error
-          ? cause.message
-          : "Microphone permission was denied.",
-      );
+      setError(causeError(cause, "microphone_denied"));
     }
   }, []);
 
@@ -375,11 +379,7 @@ export function useCall() {
         await ensureLocalStream();
         socketRef.current?.emit("call", { to: user.id });
       } catch (cause) {
-        setError(
-          cause instanceof Error
-            ? cause.message
-            : "Microphone permission was denied.",
-        );
+        setError(causeError(cause, "microphone_denied"));
         resetCallState();
       }
     },
@@ -398,11 +398,7 @@ export function useCall() {
       setStatus("in-call");
       socketRef.current?.emit("call-accepted", { to: incomingCall.from });
     } catch (cause) {
-      setError(
-        cause instanceof Error
-          ? cause.message
-          : "Microphone permission was denied.",
-      );
+      setError(causeError(cause, "microphone_denied"));
       socketRef.current?.emit("call-rejected", { to: incomingCall.from });
       resetCallState();
     }

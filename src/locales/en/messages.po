@@ -1,0 +1,131 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-14 12:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+msgid "accept"
+msgstr "Accept"
+
+msgid "available"
+msgstr "Available"
+
+msgid "back"
+msgstr "Back"
+
+msgid "call"
+msgstr "Call"
+
+msgid "call_declined"
+msgstr "The other person declined the call."
+
+msgid "call_ended"
+msgstr "The call ended unexpectedly."
+
+msgid "calling"
+msgstr "Calling"
+
+msgid "calls"
+msgstr "Calls"
+
+msgid "cancel"
+msgstr "Cancel"
+
+msgid "connected_join_list"
+msgstr "Connected — join to appear in the list"
+
+msgid "connecting"
+msgstr "Connecting…"
+
+msgid "could_not_answer_call"
+msgstr "Could not answer the call."
+
+msgid "could_not_reach_signaling"
+msgstr "Could not reach the signaling server at {signalingUrl}. Start it with bun run signaling."
+
+msgid "could_not_start_call"
+msgstr "Could not start the call."
+
+msgid "decline"
+msgstr "Decline"
+
+msgid "end"
+msgstr "End"
+
+msgid "enter_name"
+msgstr "Enter a name so people know who is calling."
+
+msgid "in_a_call"
+msgstr "In a call"
+
+msgid "is_calling_you"
+msgstr "is calling you"
+
+msgid "join"
+msgstr "Join"
+
+msgid "join_with_name"
+msgstr "Join with a name, then tap someone who is online to start a voice call."
+
+msgid "language"
+msgstr "Language"
+
+msgid "microphone"
+msgstr "Microphone"
+
+msgid "microphone_blocked"
+msgstr "Microphone is blocked. Enable it in Settings → Apps → vadim-playground → Permissions."
+
+msgid "microphone_denied"
+msgstr "Microphone permission was denied."
+
+msgid "microphone_usage"
+msgstr "Used so the other person can hear you on calls."
+
+msgid "mute"
+msgstr "Mute"
+
+msgid "ok"
+msgstr "OK"
+
+msgid "on_the_call"
+msgstr "On the call"
+
+msgid "online"
+msgstr "Online"
+
+msgid "online_as"
+msgstr "Online as {0}"
+
+msgid "person_in_call"
+msgstr "That person is already in a call."
+
+msgid "person_offline"
+msgstr "That person is no longer online."
+
+msgid "ringing"
+msgstr "Ringing…"
+
+msgid "settings"
+msgstr "Settings"
+
+msgid "signaling_offline"
+msgstr "Signaling server offline"
+
+msgid "signaling_url"
+msgstr "Signaling: {0}"
+
+msgid "someone"
+msgstr "Someone"
+
+msgid "unmute"
+msgstr "Unmute"
+
+msgid "waiting_for_someone"
+msgstr "Waiting for someone else to join from another phone."
+
+msgid "your_name"
+msgstr "Your name"

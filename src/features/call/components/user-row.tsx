@@ -16,12 +16,16 @@ export function UserRow({ user, disabled, onCall }: UserRowProps) {
   return (
     <View style={styles.userRow}>
       <View style={styles.userCopy}>
-        <ThemedText type="smallBold">{user.name}</ThemedText>
-        <ThemedText type="small" themeColor="textSecondary">
-          {user.inCall ? 'In a call' : 'Available'}
+        <ThemedText type="smallBold" raw>
+          {user.name}
         </ThemedText>
+        <ThemedText
+          type="small"
+          themeColor="textSecondary"
+          message={user.inCall ? 'in_a_call' : 'available'}
+        />
       </View>
-      <PrimaryButton label="Call" disabled={disabled} onPress={onCall} compact />
+      <PrimaryButton label="call" disabled={disabled} onPress={onCall} compact />
     </View>
   );
 }
