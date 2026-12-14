@@ -53,6 +53,14 @@
           "cameraPermission": "Camera access is reserved for a later video-call feature.",
           "microphonePermission": "Allow $(PRODUCT_NAME) to use your microphone for calls."
         }
+      ],
+      [
+        "expo-localization",
+        {
+          "supportsRTL": true,
+          "forcesRTL": false,
+          "supportedLocales": ["en", "lt"]
+        }
       ]
     ],
     "experiments": {

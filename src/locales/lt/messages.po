@@ -1,0 +1,131 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-14 12:22+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: lt\n"
+
+msgid "accept"
+msgstr "Priimti"
+
+msgid "available"
+msgstr "Laisvas"
+
+msgid "back"
+msgstr "Atgal"
+
+msgid "call"
+msgstr "Skambinti"
+
+msgid "call_declined"
+msgstr "Kitas asmuo atmetė skambutį."
+
+msgid "call_ended"
+msgstr "Skambutis netikėtai nutrūko."
+
+msgid "calling"
+msgstr "Skambinama"
+
+msgid "calls"
+msgstr "Skambučiai"
+
+msgid "cancel"
+msgstr "Atšaukti"
+
+msgid "connected_join_list"
+msgstr "Prisijungta — prisijunkite, kad atsirastumėte sąraše"
+
+msgid "connecting"
+msgstr "Jungiamasi…"
+
+msgid "could_not_answer_call"
+msgstr "Nepavyko atsakyti į skambutį."
+
+msgid "could_not_reach_signaling"
+msgstr "Nepavyko pasiekti signalingo serverio adresu {signalingUrl}. Paleiskite jį su bun run signaling."
+
+msgid "could_not_start_call"
+msgstr "Nepavyko pradėti skambučio."
+
+msgid "decline"
+msgstr "Atmesti"
+
+msgid "end"
+msgstr "Baigti"
+
+msgid "enter_name"
+msgstr "Įveskite vardą, kad kiti žinotų, kas skambina."
+
+msgid "in_a_call"
+msgstr "Skambutyje"
+
+msgid "is_calling_you"
+msgstr "jums skambina"
+
+msgid "join"
+msgstr "Prisijungti"
+
+msgid "join_with_name"
+msgstr "Prisijunkite su vardu, tada bakstelėkite ką nors, kas yra prisijungęs, kad pradėtumėte balso skambutį."
+
+msgid "language"
+msgstr "Kalba"
+
+msgid "microphone"
+msgstr "Mikrofonas"
+
+msgid "microphone_blocked"
+msgstr "Mikrofonas užblokuotas. Įjunkite jį: Nustatymai → Programos → vadim-playground → Leidimai."
+
+msgid "microphone_denied"
+msgstr "Mikrofono leidimas atmestas."
+
+msgid "microphone_usage"
+msgstr "Naudojamas, kad kitas asmuo girdėtų jus skambučių metu."
+
+msgid "mute"
+msgstr "Nutildyti"
+
+msgid "ok"
+msgstr "Gerai"
+
+msgid "on_the_call"
+msgstr "Pokalbyje"
+
+msgid "online"
+msgstr "Prisijungta"
+
+msgid "online_as"
+msgstr "Prisijungta kaip {0}"
+
+msgid "person_in_call"
+msgstr "Tas asmuo jau kalba."
+
+msgid "person_offline"
+msgstr "Tas asmuo jau neprisijungęs."
+
+msgid "ringing"
+msgstr "Skamba…"
+
+msgid "settings"
+msgstr "Nustatymai"
+
+msgid "signaling_offline"
+msgstr "Signalingo serveris nepasiekiamas"
+
+msgid "signaling_url"
+msgstr "Signalizavimas: {0}"
+
+msgid "someone"
+msgstr "Kažkas"
+
+msgid "unmute"
+msgstr "Įjungti garsą"
+
+msgid "waiting_for_someone"
+msgstr "Laukiama, kol kas nors kitas prisijungs iš kito telefono."
+
+msgid "your_name"
+msgstr "Jūsų vardas"

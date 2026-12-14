@@ -3,9 +3,10 @@ import { Pressable, StyleSheet } from "react-native";
 import { ThemedText } from "@/components/themed-text";
 import { Spacing } from "@/constants/theme";
 import { useTheme } from "@/hooks/use-theme";
+import type { MessageId } from "@/locales/message-id";
 
 type PrimaryButtonProps = {
-  label: string;
+  label: MessageId;
   onPress: () => void;
   disabled?: boolean;
   compact?: boolean;
@@ -32,15 +33,17 @@ export function PrimaryButton({
         },
       ]}
     >
-      <ThemedText type="smallBold" style={{ color: theme.onAccent }}>
-        {label}
-      </ThemedText>
+      <ThemedText
+        type="smallBold"
+        message={label}
+        style={{ color: theme.onAccent }}
+      />
     </Pressable>
   );
 }
 
 type DangerButtonProps = {
-  label: string;
+  label: MessageId;
   onPress: () => void;
 };
 
@@ -55,15 +58,17 @@ export function DangerButton({ label, onPress }: DangerButtonProps) {
         { backgroundColor: theme.danger, opacity: pressed ? 0.8 : 1 },
       ]}
     >
-      <ThemedText type="smallBold" style={{ color: theme.onAccent }}>
-        {label}
-      </ThemedText>
+      <ThemedText
+        type="smallBold"
+        message={label}
+        style={{ color: theme.onAccent }}
+      />
     </Pressable>
   );
 }
 
 type ControlButtonProps = {
-  label: string;
+  label: MessageId;
   onPress: () => void;
   danger?: boolean;
 };
@@ -82,9 +87,11 @@ export function ControlButton({ label, onPress, danger }: ControlButtonProps) {
         },
       ]}
     >
-      <ThemedText type="smallBold" style={{ color: theme.onAccent }}>
-        {label}
-      </ThemedText>
+      <ThemedText
+        type="smallBold"
+        message={label}
+        style={{ color: theme.onAccent }}
+      />
     </Pressable>
   );
 }

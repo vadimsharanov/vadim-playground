@@ -45,13 +45,20 @@ function InCallView({ status, peerName, muted, onMute, onHangUp }: InCallViewPro
   return (
     <ThemedView style={styles.callScreen}>
       <SafeAreaView style={styles.callBody}>
-        <ThemedText type="subtitle">{peerName ?? 'Calling'}</ThemedText>
-        <ThemedText themeColor="textSecondary">
-          {status === 'calling' ? 'Ringing…' : 'On the call'}
-        </ThemedText>
+        {peerName ? (
+          <ThemedText type="subtitle" raw>
+            {peerName}
+          </ThemedText>
+        ) : (
+          <ThemedText type="subtitle" message="calling" />
+        )}
+        <ThemedText
+          themeColor="textSecondary"
+          message={status === 'calling' ? 'ringing' : 'on_the_call'}
+        />
         <View style={styles.callControls}>
-          <ControlButton label={muted ? 'Unmute' : 'Mute'} onPress={onMute} />
-          <ControlButton label="End" onPress={onHangUp} danger />
+          <ControlButton label={muted ? 'unmute' : 'mute'} onPress={onMute} />
+          <ControlButton label="end" onPress={onHangUp} danger />
         </View>
       </SafeAreaView>
     </ThemedView>
