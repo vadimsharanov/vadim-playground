@@ -1,7 +1,8 @@
 import { useLingui } from "@lingui/react";
-import { Pressable, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
-import { ThemedText } from "@/components/themed-text";
+import { BaseButton } from "@/components/base-button";
+import { Text } from "@/components/text";
 import { Spacing } from "@/constants/theme";
 import { useTheme } from "@/hooks/use-theme";
 import {
@@ -29,25 +30,20 @@ export function LanguageSwitcher() {
         const selected = id === locale;
 
         return (
-          <Pressable
+          <BaseButton
             key={id}
             accessibilityRole="radio"
             accessibilityState={{ selected }}
             onPress={() => setAppLocale(id)}
-            style={({ pressed }) => [
+            style={[
               styles.option,
-              {
-                backgroundColor: selected
-                  ? theme.backgroundSelected
-                  : "transparent",
-                opacity: pressed ? 0.8 : 1,
-              },
+              selected && { backgroundColor: theme.backgroundSelected },
             ]}
           >
-            <ThemedText type="smallBold" raw>
+            <Text type="smallBold" raw>
               {labels[id]}
-            </ThemedText>
-          </Pressable>
+            </Text>
+          </BaseButton>
         );
       })}
     </View>

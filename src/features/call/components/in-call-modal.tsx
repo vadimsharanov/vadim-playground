@@ -2,12 +2,11 @@ import { useKeepAwake } from "expo-keep-awake";
 import { Modal, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { ThemedText } from "@/components/themed-text";
+import { Button } from "@/components/button";
+import { Text } from "@/components/text";
 import { ThemedView } from "@/components/themed-view";
 import { Spacing } from "@/constants/theme";
 import type { CallStatus } from "@/features/call/types";
-
-import { ControlButton } from "./buttons";
 
 type InCallModalProps = {
   visible: boolean;
@@ -58,19 +57,23 @@ function InCallView({
     <ThemedView style={styles.callScreen}>
       <SafeAreaView style={styles.callBody}>
         {peerName ? (
-          <ThemedText type="subtitle" raw>
+          <Text type="subtitle" raw>
             {peerName}
-          </ThemedText>
+          </Text>
         ) : (
-          <ThemedText type="subtitle" message="calling" />
+          <Text type="subtitle" message="calling" />
         )}
-        <ThemedText
+        <Text
           themeColor="textSecondary"
           message={status === "calling" ? "ringing" : "on_the_call"}
         />
         <View style={styles.callControls}>
-          <ControlButton label={muted ? "unmute" : "mute"} onPress={onMute} />
-          <ControlButton label="end" onPress={onHangUp} danger />
+          <Button
+            variant="control"
+            label={muted ? "unmute" : "mute"}
+            onPress={onMute}
+          />
+          <Button variant="destructive" label="end" onPress={onHangUp} />
         </View>
       </SafeAreaView>
     </ThemedView>

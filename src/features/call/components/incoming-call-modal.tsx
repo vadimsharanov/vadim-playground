@@ -1,11 +1,10 @@
 import { Modal, StyleSheet, View } from "react-native";
 
-import { ThemedText } from "@/components/themed-text";
+import { Button } from "@/components/button";
+import { Text } from "@/components/text";
 import { ThemedView } from "@/components/themed-view";
 import { Spacing } from "@/constants/theme";
 import { useTheme } from "@/hooks/use-theme";
-
-import { DangerButton, PrimaryButton } from "./buttons";
 
 type IncomingCallModalProps = {
   visible: boolean;
@@ -27,16 +26,16 @@ export function IncomingCallModal({
       <View style={[styles.modalBackdrop, { backgroundColor: theme.overlay }]}>
         <ThemedView type="backgroundElement" style={styles.incomingCard}>
           {name ? (
-            <ThemedText type="subtitle" raw>
+            <Text type="subtitle" raw>
               {name}
-            </ThemedText>
+            </Text>
           ) : (
-            <ThemedText type="subtitle" message="someone" />
+            <Text type="subtitle" message="someone" />
           )}
-          <ThemedText themeColor="textSecondary" message="is_calling_you" />
+          <Text themeColor="textSecondary" message="is_calling_you" />
           <View style={styles.incomingActions}>
-            <DangerButton label="decline" onPress={onDecline} />
-            <PrimaryButton label="accept" onPress={onAccept} />
+            <Button variant="danger" label="decline" onPress={onDecline} />
+            <Button label="accept" onPress={onAccept} />
           </View>
         </ThemedView>
       </View>

@@ -10,15 +10,19 @@ import { useFonts } from "expo-font";
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
-import { Text, useColorScheme } from "react-native";
+import { useColorScheme } from "react-native";
 
-import { Fonts } from "@/constants/theme";
+import { Text } from "@/components/text";
 import { i18n } from "@/i18n";
 
 void SplashScreen.preventAutoHideAsync();
 
 function DefaultComponent({ children }: TransRenderProps) {
-  return <Text style={{ fontFamily: Fonts.medium }}>{children}</Text>;
+  return (
+    <Text type="default" raw>
+      {children}
+    </Text>
+  );
 }
 
 export default function RootLayout() {

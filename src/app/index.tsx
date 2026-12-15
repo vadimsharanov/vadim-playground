@@ -1,23 +1,22 @@
 import { Link } from "expo-router";
 import { useState } from "react";
-import { ScrollView, StyleSheet, TextInput, View } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { ThemedText } from "@/components/themed-text";
+import { Button } from "@/components/button";
+import { Input } from "@/components/input";
+import { Text } from "@/components/text";
 import { ThemedView } from "@/components/themed-view";
-import { Fonts, MaxContentWidth, Spacing } from "@/constants/theme";
-import { PrimaryButton } from "@/features/call/components/buttons";
+import { MaxContentWidth, Spacing } from "@/constants/theme";
 import { InCallModal } from "@/features/call/components/in-call-modal";
 import { IncomingCallModal } from "@/features/call/components/incoming-call-modal";
 import { UserRow } from "@/features/call/components/user-row";
 import { type CallStatus } from "@/features/call/types";
 import { useCall } from "@/features/call/use-call";
-import { useTheme } from "@/hooks/use-theme";
 import { useTranslation } from "@/i18n";
 
 export default function HomeScreen() {
   const t = useTranslation();
-  const theme = useTheme();
   const call = useCall();
   const [name, setName] = useState("");
   const inCall = call.status === "calling" || call.status === "in-call";
@@ -31,14 +30,14 @@ export default function HomeScreen() {
           keyboardShouldPersistTaps="handled"
         >
           <View style={styles.header}>
-            <ThemedText type="subtitle" message="calls" />
+            <Text type="subtitle" message="calls" />
             <Link href="./settings" accessibilityRole="link">
-              <ThemedText type="linkPrimary" message="settings" />
+              <Text type="linkPrimary" message="settings" />
             </Link>
           </View>
-          <ThemedText themeColor="textSecondary" message="join_with_name" />
+          <Text themeColor="textSecondary" message="join_with_name" />
 
-          <ThemedText
+          <Text
             type="small"
             themeColor="textSecondary"
             message="signaling_url"
@@ -48,7 +47,7 @@ export default function HomeScreen() {
 
           {call.error ? (
             <ThemedView type="backgroundElement" style={styles.banner}>
-              <ThemedText
+              <Text
                 type="small"
                 message={call.error.message}
                 values={call.error.values}
@@ -58,20 +57,15 @@ export default function HomeScreen() {
 
           {!call.selfId ? (
             <ThemedView type="backgroundElement" style={styles.card}>
-              <TextInput
+              <Input
                 value={name}
                 onChangeText={setName}
                 placeholder={t("your_name")}
-                placeholderTextColor={theme.textSecondary}
                 autoCapitalize="words"
                 returnKeyType="join"
                 onSubmitEditing={() => call.register(name)}
-                style={[
-                  styles.input,
-                  { color: theme.text, borderColor: theme.backgroundSelected },
-                ]}
               />
-              <PrimaryButton
+              <Button
                 label="join"
                 disabled={call.status === "disconnected"}
                 onPress={() => call.register(name)}
@@ -79,13 +73,13 @@ export default function HomeScreen() {
             </ThemedView>
           ) : (
             <ThemedView type="backgroundElement" style={styles.card}>
-              <ThemedText
+              <Text
                 type="smallBold"
                 message="online_as"
                 values={{ 0: call.selfName }}
               />
               {call.users.length === 0 ? (
-                <ThemedText
+                <Text
                   type="small"
                   themeColor="textSecondary"
                   message="waiting_for_someone"
@@ -139,7 +133,7 @@ function StatusLine({ status, connected }: StatusLineProps) {
           ? "online"
           : "connected_join_list";
 
-  return <ThemedText type="smallBold" message={label} />;
+  return <Text type="smallBold" message={label} />;
 }
 
 const styles = StyleSheet.create({
@@ -175,13 +169,5 @@ const styles = StyleSheet.create({
   banner: {
     borderRadius: Spacing.three,
     padding: Spacing.three,
-  },
-  input: {
-    borderWidth: 1,
-    borderRadius: Spacing.three,
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.two,
-    fontFamily: Fonts.medium,
-    fontSize: 16,
   },
 });

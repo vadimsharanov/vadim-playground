@@ -1,10 +1,9 @@
 import { StyleSheet, View } from "react-native";
 
-import { ThemedText } from "@/components/themed-text";
+import { Button } from "@/components/button";
+import { Text } from "@/components/text";
 import { Spacing } from "@/constants/theme";
 import type { PresenceUser } from "@/features/call/types";
-
-import { PrimaryButton } from "./buttons";
 
 type UserRowProps = {
   user: PresenceUser;
@@ -16,21 +15,16 @@ export function UserRow({ user, disabled, onCall }: UserRowProps) {
   return (
     <View style={styles.userRow}>
       <View style={styles.userCopy}>
-        <ThemedText type="smallBold" raw>
+        <Text type="smallBold" raw>
           {user.name}
-        </ThemedText>
-        <ThemedText
+        </Text>
+        <Text
           type="small"
           themeColor="textSecondary"
           message={user.inCall ? "in_a_call" : "available"}
         />
       </View>
-      <PrimaryButton
-        label="call"
-        disabled={disabled}
-        onPress={onCall}
-        compact
-      />
+      <Button label="call" disabled={disabled} onPress={onCall} compact />
     </View>
   );
 }
