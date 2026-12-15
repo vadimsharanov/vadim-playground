@@ -40,6 +40,10 @@
     "@types/react": "~19.2.2",
     "eslint": "^9.0.0",
     "eslint-config-expo": "~57.0.2",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-prettier": "^5.5.7",
+    "eslint-plugin-react-native": "^5.0.0",
+    "prettier": "^3.10.3",
     "typescript": "~6.0.3"
   },
   "scripts": {

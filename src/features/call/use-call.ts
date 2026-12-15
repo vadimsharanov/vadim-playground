@@ -9,12 +9,19 @@ import {
 } from "react-native-webrtc";
 import { io, type Socket } from "socket.io-client";
 
-import type { CallStatus, IncomingCall, PresenceUser } from "@/features/call/types";
+import type {
+  CallStatus,
+  IncomingCall,
+  PresenceUser,
+} from "@/features/call/types";
 import { type AppMessage, t } from "@/i18n";
 import { getSignalingUrl } from "@/lib/signaling-url";
 import { isMessageId, type MessageId } from "@/locales/message-id";
 
-function messageError(message: MessageId, values?: AppMessage["values"]): AppMessage {
+function messageError(
+  message: MessageId,
+  values?: AppMessage["values"],
+): AppMessage {
   return { message, values };
 }
 
@@ -40,9 +47,7 @@ async function requestAndroidMicrophone() {
     },
   );
   if (granted === PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN) {
-    throw new Error(
-      "microphone_blocked",
-    );
+    throw new Error("microphone_blocked");
   }
   if (granted !== PermissionsAndroid.RESULTS.GRANTED) {
     throw new Error("microphone_denied");
@@ -215,12 +220,7 @@ export function useCall() {
 
     socket.on("connect_error", () => {
       setStatus("disconnected");
-      setError(
-        messageError(
-          "could_not_reach_signaling",
-          { signalingUrl },
-        ),
-      );
+      setError(messageError("could_not_reach_signaling", { signalingUrl }));
     });
 
     socket.on("registered", ({ id, name }: { id: string; name: string }) => {
@@ -276,9 +276,7 @@ export function useCall() {
 
     socket.on("call-failed", ({ reason }: { reason: string }) => {
       setError(
-        messageError(
-          reason === "busy" ? "person_in_call" : "person_offline",
-        ),
+        messageError(reason === "busy" ? "person_in_call" : "person_offline"),
       );
       resetCallState();
     });

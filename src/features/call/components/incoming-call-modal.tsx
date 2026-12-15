@@ -1,11 +1,11 @@
-import { Modal, StyleSheet, View } from 'react-native';
+import { Modal, StyleSheet, View } from "react-native";
 
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
-import { useTheme } from '@/hooks/use-theme';
+import { ThemedText } from "@/components/themed-text";
+import { ThemedView } from "@/components/themed-view";
+import { Spacing } from "@/constants/theme";
+import { useTheme } from "@/hooks/use-theme";
 
-import { DangerButton, PrimaryButton } from './buttons';
+import { DangerButton, PrimaryButton } from "./buttons";
 
 type IncomingCallModalProps = {
   visible: boolean;
@@ -47,17 +47,17 @@ export function IncomingCallModal({
 const styles = StyleSheet.create({
   modalBackdrop: {
     flex: 1,
-    justifyContent: 'center',
+    justifyContent: "center",
     padding: Spacing.four,
   },
   incomingCard: {
     borderRadius: Spacing.four,
     padding: Spacing.four,
     gap: Spacing.two,
-    alignItems: 'center',
+    alignItems: "center",
   },
   incomingActions: {
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: Spacing.two,
     marginTop: Spacing.three,
   },

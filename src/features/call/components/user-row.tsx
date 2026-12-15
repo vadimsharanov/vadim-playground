@@ -1,10 +1,10 @@
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from "react-native";
 
-import { ThemedText } from '@/components/themed-text';
-import { Spacing } from '@/constants/theme';
-import type { PresenceUser } from '@/features/call/types';
+import { ThemedText } from "@/components/themed-text";
+import { Spacing } from "@/constants/theme";
+import type { PresenceUser } from "@/features/call/types";
 
-import { PrimaryButton } from './buttons';
+import { PrimaryButton } from "./buttons";
 
 type UserRowProps = {
   user: PresenceUser;
@@ -22,18 +22,23 @@ export function UserRow({ user, disabled, onCall }: UserRowProps) {
         <ThemedText
           type="small"
           themeColor="textSecondary"
-          message={user.inCall ? 'in_a_call' : 'available'}
+          message={user.inCall ? "in_a_call" : "available"}
         />
       </View>
-      <PrimaryButton label="call" disabled={disabled} onPress={onCall} compact />
+      <PrimaryButton
+        label="call"
+        disabled={disabled}
+        onPress={onCall}
+        compact
+      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   userRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: Spacing.two,
   },
   userCopy: {
