@@ -5,7 +5,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
-import { MaxContentWidth, Spacing } from "@/constants/theme";
+import { Fonts, MaxContentWidth, Spacing } from "@/constants/theme";
 import { PrimaryButton } from "@/features/call/components/buttons";
 import { InCallModal } from "@/features/call/components/in-call-modal";
 import { IncomingCallModal } from "@/features/call/components/incoming-call-modal";
@@ -181,6 +181,7 @@ const styles = StyleSheet.create({
     borderRadius: Spacing.three,
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.two,
+    fontFamily: Fonts.medium,
     fontSize: 16,
   },
 });
