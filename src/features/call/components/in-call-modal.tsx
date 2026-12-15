@@ -1,13 +1,13 @@
-import { useKeepAwake } from 'expo-keep-awake';
-import { Modal, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useKeepAwake } from "expo-keep-awake";
+import { Modal, StyleSheet, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
-import type { CallStatus } from '@/features/call/types';
+import { ThemedText } from "@/components/themed-text";
+import { ThemedView } from "@/components/themed-view";
+import { Spacing } from "@/constants/theme";
+import type { CallStatus } from "@/features/call/types";
 
-import { ControlButton } from './buttons';
+import { ControlButton } from "./buttons";
 
 type InCallModalProps = {
   visible: boolean;
@@ -18,7 +18,7 @@ type InCallModalProps = {
   onHangUp: () => void;
 };
 
-type InCallViewProps = Omit<InCallModalProps, 'visible'>;
+type InCallViewProps = Omit<InCallModalProps, "visible">;
 
 export function InCallModal({
   visible,
@@ -34,12 +34,24 @@ export function InCallModal({
 
   return (
     <Modal visible animationType="slide">
-      <InCallView status={status} peerName={peerName} muted={muted} onMute={onMute} onHangUp={onHangUp} />
+      <InCallView
+        status={status}
+        peerName={peerName}
+        muted={muted}
+        onMute={onMute}
+        onHangUp={onHangUp}
+      />
     </Modal>
   );
 }
 
-function InCallView({ status, peerName, muted, onMute, onHangUp }: InCallViewProps) {
+function InCallView({
+  status,
+  peerName,
+  muted,
+  onMute,
+  onHangUp,
+}: InCallViewProps) {
   useKeepAwake();
 
   return (
@@ -54,10 +66,10 @@ function InCallView({ status, peerName, muted, onMute, onHangUp }: InCallViewPro
         )}
         <ThemedText
           themeColor="textSecondary"
-          message={status === 'calling' ? 'ringing' : 'on_the_call'}
+          message={status === "calling" ? "ringing" : "on_the_call"}
         />
         <View style={styles.callControls}>
-          <ControlButton label={muted ? 'unmute' : 'mute'} onPress={onMute} />
+          <ControlButton label={muted ? "unmute" : "mute"} onPress={onMute} />
           <ControlButton label="end" onPress={onHangUp} danger />
         </View>
       </SafeAreaView>
@@ -71,14 +83,14 @@ const styles = StyleSheet.create({
   },
   callBody: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     gap: Spacing.two,
     paddingHorizontal: Spacing.four,
   },
   callControls: {
-    flexDirection: 'row',
-    justifyContent: 'center',
+    flexDirection: "row",
+    justifyContent: "center",
     gap: Spacing.two,
     marginTop: Spacing.four,
   },

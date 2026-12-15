@@ -10,7 +10,7 @@ import { PrimaryButton } from "@/features/call/components/buttons";
 import { InCallModal } from "@/features/call/components/in-call-modal";
 import { IncomingCallModal } from "@/features/call/components/incoming-call-modal";
 import { UserRow } from "@/features/call/components/user-row";
-import { CallStatus } from "@/features/call/types";
+import { type CallStatus } from "@/features/call/types";
 import { useCall } from "@/features/call/use-call";
 import { useTheme } from "@/hooks/use-theme";
 import { useTranslation } from "@/i18n";

@@ -5,12 +5,7 @@ export type PresenceUser = {
 };
 
 export type CallStatus =
-  | "disconnected"
-  | "connecting"
-  | "ready"
-  | "calling"
-  | "incoming"
-  | "in-call";
+  "disconnected" | "connecting" | "ready" | "calling" | "incoming" | "in-call";
 
 export type IncomingCall = {
   from: string;
