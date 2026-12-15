@@ -3,7 +3,7 @@ import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { LanguageSwitcher } from "@/components/language-switcher";
-import { ThemedText } from "@/components/themed-text";
+import { Text } from "@/components/text";
 import { ThemedView } from "@/components/themed-view";
 import { MaxContentWidth, Spacing } from "@/constants/theme";
 
@@ -21,20 +21,20 @@ export default function SettingsScreen() {
               hitSlop={Spacing.two}
               onPress={() => router.back()}
             >
-              <ThemedText type="linkPrimary" message="back" />
+              <Text type="linkPrimary" message="back" />
             </Pressable>
-            <ThemedText type="subtitle" message="settings" />
+            <Text type="subtitle" message="settings" />
           </View>
 
           <ThemedView type="backgroundElement" style={styles.card}>
-            <ThemedText type="smallBold" message="language" />
+            <Text type="smallBold" message="language" />
             <LanguageSwitcher />
           </ThemedView>
 
-          <Link href="./fonts" asChild>
+          <Link href="./components" asChild>
             <Pressable accessibilityRole="button">
               <ThemedView type="backgroundElement" style={styles.card}>
-                <ThemedText type="smallBold" message="fonts" />
+                <Text type="smallBold" message="components" />
               </ThemedView>
             </Pressable>
           </Link>

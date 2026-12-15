@@ -16,6 +16,9 @@ msgstr "Laisvas"
 msgid "back"
 msgstr "Atgal"
 
+msgid "buttons"
+msgstr "Mygtukai"
+
 msgid "call"
 msgstr "Skambinti"
 
@@ -40,6 +43,9 @@ msgstr "Prisijungta — prisijunkite, kad atsirastumėte sąraše"
 msgid "connecting"
 msgstr "Jungiamasi…"
 
+msgid "components"
+msgstr "Komponentai"
+
 msgid "could_not_answer_call"
 msgstr "Nepavyko atsakyti į skambutį."
 
@@ -52,20 +58,20 @@ msgstr "Nepavyko pradėti skambučio."
 msgid "decline"
 msgstr "Atmesti"
 
+msgid "disabled"
+msgstr "Išjungta"
+
 msgid "end"
 msgstr "Baigti"
-
-msgid "font_weights"
-msgstr "Storiai"
-
-msgid "fonts"
-msgstr "Šriftai"
 
 msgid "enter_name"
 msgstr "Įveskite vardą, kad kiti žinotų, kas skambina."
 
 msgid "in_a_call"
 msgstr "Skambutyje"
+
+msgid "inputs"
+msgstr "Laukai"
 
 msgid "is_calling_you"
 msgstr "jums skambina"

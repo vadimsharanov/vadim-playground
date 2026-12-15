@@ -56,4 +56,17 @@ export const Spacing = {
   six: 64,
 } as const;
 
+export const Opacity = {
+  disabled: 0.4,
+  pressed: 0.8,
+  opaque: 1,
+} as const;
+
+export const Radius = {
+  small: 4,
+  medium: 8,
+  large: 16,
+  full: 999,
+} as const;
+
 export const MaxContentWidth = 800;

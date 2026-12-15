@@ -16,6 +16,9 @@ msgstr "Available"
 msgid "back"
 msgstr "Back"
 
+msgid "buttons"
+msgstr "Buttons"
+
 msgid "call"
 msgstr "Call"
 
@@ -40,6 +43,9 @@ msgstr "Connected — join to appear in the list"
 msgid "connecting"
 msgstr "Connecting…"
 
+msgid "components"
+msgstr "Components"
+
 msgid "could_not_answer_call"
 msgstr "Could not answer the call."
 
@@ -52,20 +58,20 @@ msgstr "Could not start the call."
 msgid "decline"
 msgstr "Decline"
 
+msgid "disabled"
+msgstr "Disabled"
+
 msgid "end"
 msgstr "End"
-
-msgid "font_weights"
-msgstr "Weights"
-
-msgid "fonts"
-msgstr "Fonts"
 
 msgid "enter_name"
 msgstr "Enter a name so people know who is calling."
 
 msgid "in_a_call"
 msgstr "In a call"
+
+msgid "inputs"
+msgstr "Inputs"
 
 msgid "is_calling_you"
 msgstr "is calling you"
