@@ -59,9 +59,13 @@
         {
           "supportsRTL": true,
           "forcesRTL": false,
-          "supportedLocales": ["en", "lt"]
+          "supportedLocales": [
+            "en",
+            "lt"
+          ]
         }
-      ]
+      ],
+      "expo-font"
     ],
     "experiments": {
       "typedRoutes": true,

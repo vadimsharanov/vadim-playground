@@ -55,6 +55,12 @@ msgstr "Atmesti"
 msgid "end"
 msgstr "Baigti"
 
+msgid "font_weights"
+msgstr "Storiai"
+
+msgid "fonts"
+msgstr "Šriftai"
+
 msgid "enter_name"
 msgstr "Įveskite vardą, kad kiti žinotų, kas skambina."
 
@@ -120,6 +126,9 @@ msgstr "Signalizavimas: {0}"
 
 msgid "someone"
 msgstr "Kažkas"
+
+msgid "text_styles"
+msgstr "Teksto stiliai"
 
 msgid "unmute"
 msgstr "Įjungti garsą"

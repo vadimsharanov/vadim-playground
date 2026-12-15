@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { Link, router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -30,6 +30,14 @@ export default function SettingsScreen() {
             <ThemedText type="smallBold" message="language" />
             <LanguageSwitcher />
           </ThemedView>
+
+          <Link href="./fonts" asChild>
+            <Pressable accessibilityRole="button">
+              <ThemedView type="backgroundElement" style={styles.card}>
+                <ThemedText type="smallBold" message="fonts" />
+              </ThemedView>
+            </Pressable>
+          </Link>
         </ScrollView>
       </SafeAreaView>
     </ThemedView>

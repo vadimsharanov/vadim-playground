@@ -55,6 +55,12 @@ msgstr "Decline"
 msgid "end"
 msgstr "End"
 
+msgid "font_weights"
+msgstr "Weights"
+
+msgid "fonts"
+msgstr "Fonts"
+
 msgid "enter_name"
 msgstr "Enter a name so people know who is calling."
 
@@ -120,6 +126,9 @@ msgstr "Signaling: {0}"
 
 msgid "someone"
 msgstr "Someone"
+
+msgid "text_styles"
+msgstr "Text styles"
 
 msgid "unmute"
 msgstr "Unmute"
