@@ -1,10 +1,10 @@
-import { Modal, StyleSheet, View } from "react-native";
+import { Modal, View } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 
 import { Button } from "@/components/button";
 import { Text } from "@/components/text";
 import { ThemedView } from "@/components/themed-view";
 import { Spacing } from "@/constants/theme";
-import { useTheme } from "@/hooks/use-theme";
 
 type IncomingCallModalProps = {
   visible: boolean;
@@ -19,11 +19,9 @@ export function IncomingCallModal({
   onAccept,
   onDecline,
 }: IncomingCallModalProps) {
-  const theme = useTheme();
-
   return (
     <Modal visible={visible} animationType="fade" transparent>
-      <View style={[styles.modalBackdrop, { backgroundColor: theme.overlay }]}>
+      <View style={styles.modalBackdrop}>
         <ThemedView type="backgroundElement" style={styles.incomingCard}>
           {name ? (
             <Text type="subtitle" raw>
@@ -43,11 +41,12 @@ export function IncomingCallModal({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create((theme) => ({
   modalBackdrop: {
     flex: 1,
     justifyContent: "center",
     padding: Spacing.four,
+    backgroundColor: theme.overlay,
   },
   incomingCard: {
     borderRadius: Spacing.four,
@@ -60,4 +59,4 @@ const styles = StyleSheet.create({
     gap: Spacing.two,
     marginTop: Spacing.three,
   },
-});
+}));

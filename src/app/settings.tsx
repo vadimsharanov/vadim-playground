@@ -1,9 +1,11 @@
 import { Link, router } from "expo-router";
-import { Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Pressable, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { StyleSheet } from "react-native-unistyles";
 
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { Text } from "@/components/text";
+import { ThemeSwitcher } from "@/components/theme-switcher";
 import { ThemedView } from "@/components/themed-view";
 import { MaxContentWidth, Spacing } from "@/constants/theme";
 
@@ -25,6 +27,11 @@ export default function SettingsScreen() {
             </Pressable>
             <Text type="subtitle" message="settings" />
           </View>
+
+          <ThemedView type="backgroundElement" style={styles.card}>
+            <Text type="smallBold" message="theme" />
+            <ThemeSwitcher />
+          </ThemedView>
 
           <ThemedView type="backgroundElement" style={styles.card}>
             <Text type="smallBold" message="language" />

@@ -9,11 +9,15 @@ import { I18nProvider, type TransRenderProps } from "@lingui/react";
 import { useFonts } from "expo-font";
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
+import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
-import { useColorScheme } from "react-native";
+import { useUnistyles } from "react-native-unistyles";
 
 import { Text } from "@/components/text";
 import { i18n } from "@/i18n";
+import { syncSystemChrome } from "@/lib/system-chrome";
+
+import "@/global.css";
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -26,7 +30,10 @@ function DefaultComponent({ children }: TransRenderProps) {
 }
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
+  const { rt } = useUnistyles();
+  const colorScheme = rt.themeName;
+  const statusBarStyle = colorScheme === "dark" ? "light" : "dark";
+
   const [fontsLoaded, fontError] = useFonts({
     Manrope_200ExtraLight,
     Manrope_300Light,
@@ -43,6 +50,10 @@ export default function RootLayout() {
     }
   }, [fontsLoaded, fontError]);
 
+  useEffect(() => {
+    syncSystemChrome(colorScheme);
+  }, [colorScheme]);
+
   if (!fontsLoaded && !fontError) {
     return null;
   }
@@ -50,6 +61,7 @@ export default function RootLayout() {
   return (
     <I18nProvider i18n={i18n} defaultComponent={DefaultComponent}>
       <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
+        <StatusBar animated style={statusBarStyle} />
         <Stack screenOptions={{ headerShown: false }} />
       </ThemeProvider>
     </I18nProvider>

@@ -1,14 +1,13 @@
-import { useLingui } from "@lingui/react";
-import { StyleSheet, View } from "react-native";
+import { View } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 
 import { BaseButton } from "@/components/base-button";
 import { Text } from "@/components/text";
 import { Spacing } from "@/constants/theme";
-import { useTheme } from "@/hooks/use-theme";
 import {
   APP_LOCALES,
   type AppLocale,
-  isAppLocale,
+  getAppLocale,
   setAppLocale,
   useTranslation,
 } from "@/i18n";
@@ -20,9 +19,7 @@ const labels: Record<AppLocale, string> = {
 
 export function LanguageSwitcher() {
   const t = useTranslation();
-  const { i18n } = useLingui();
-  const theme = useTheme();
-  const locale = isAppLocale(i18n.locale) ? i18n.locale : "en";
+  const locale = getAppLocale();
 
   return (
     <View accessibilityLabel={t("language")} accessibilityRole="radiogroup">
@@ -35,10 +32,7 @@ export function LanguageSwitcher() {
             accessibilityRole="radio"
             accessibilityState={{ selected }}
             onPress={() => setAppLocale(id)}
-            style={[
-              styles.option,
-              selected && { backgroundColor: theme.backgroundSelected },
-            ]}
+            style={[styles.option, selected && styles.optionSelected]}
           >
             <Text type="smallBold" raw>
               {labels[id]}
@@ -50,7 +44,7 @@ export function LanguageSwitcher() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create((theme) => ({
   option: {
     flexDirection: "row",
     alignItems: "center",
@@ -59,4 +53,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.two,
   },
-});
+  optionSelected: {
+    backgroundColor: theme.backgroundSelected,
+  },
+}));

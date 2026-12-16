@@ -136,6 +136,18 @@ msgstr "Someone"
 msgid "text_styles"
 msgstr "Text styles"
 
+msgid "theme"
+msgstr "Theme"
+
+msgid "theme_dark"
+msgstr "Dark"
+
+msgid "theme_light"
+msgstr "Light"
+
+msgid "theme_system"
+msgstr "System"
+
 msgid "unmute"
 msgstr "Unmute"
 

@@ -1,5 +1,6 @@
 import { useKeepAwake } from "expo-keep-awake";
-import { Modal, StyleSheet, View } from "react-native";
+import { Modal, View } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Button } from "@/components/button";

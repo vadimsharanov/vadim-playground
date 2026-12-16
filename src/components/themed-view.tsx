@@ -1,27 +1,29 @@
 import { View, type ViewProps } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 
 import { type ThemeColor } from "@/constants/theme";
-import { useTheme } from "@/hooks/use-theme";
 
 export type ThemedViewProps = ViewProps & {
-  lightColor?: string;
-  darkColor?: string;
   type?: ThemeColor;
 };
 
 export function ThemedView({
   style,
-  lightColor,
-  darkColor,
-  type,
+  type = "background",
   ...otherProps
 }: ThemedViewProps) {
-  const theme = useTheme();
-
-  return (
-    <View
-      style={[{ backgroundColor: theme[type ?? "background"] }, style]}
-      {...otherProps}
-    />
-  );
+  return <View style={[styles[type], style]} {...otherProps} />;
 }
+
+const styles = StyleSheet.create((theme) => ({
+  text: { backgroundColor: theme.text },
+  background: { backgroundColor: theme.background },
+  backgroundElement: { backgroundColor: theme.backgroundElement },
+  backgroundSelected: { backgroundColor: theme.backgroundSelected },
+  textSecondary: { backgroundColor: theme.textSecondary },
+  accent: { backgroundColor: theme.accent },
+  danger: { backgroundColor: theme.danger },
+  onAccent: { backgroundColor: theme.onAccent },
+  control: { backgroundColor: theme.control },
+  overlay: { backgroundColor: theme.overlay },
+}));
