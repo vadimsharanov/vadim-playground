@@ -9,6 +9,7 @@ import { messages as lt } from "@/locales/lt/messages.js";
 import type { MessageId } from "@/locales/message-id";
 
 const LOCALE_KEY = "locale";
+const DEFAULT_LOCALE = "en";
 
 export const APP_LOCALES = ["en", "lt"] as const;
 export type AppLocale = (typeof APP_LOCALES)[number];
@@ -23,7 +24,7 @@ export function isAppLocale(
 
 function deviceLocale(): AppLocale {
   const languageCode = getLocales()[0]?.languageCode;
-  return isAppLocale(languageCode) ? languageCode : "en";
+  return isAppLocale(languageCode) ? languageCode : DEFAULT_LOCALE;
 }
 
 function resolveLocale(): AppLocale {
@@ -35,7 +36,7 @@ i18n.load(catalogs);
 i18n.activate(resolveLocale());
 
 export function getAppLocale(): AppLocale {
-  return isAppLocale(i18n.locale) ? i18n.locale : "en";
+  return isAppLocale(i18n.locale) ? i18n.locale : DEFAULT_LOCALE;
 }
 
 export function setAppLocale(locale: AppLocale) {
