@@ -1,11 +1,6 @@
 import type { Values } from "@lingui/core";
-import { useMemo } from "react";
-import {
-  Platform,
-  StyleSheet,
-  Text as RNText,
-  type TextProps,
-} from "react-native";
+import { Platform, Text as RNText, type TextProps } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 
 import { Fonts, type ThemeColor } from "@/constants/theme";
 import { useTheme } from "@/hooks/use-theme";
@@ -58,7 +53,6 @@ export function Text({
 }: AppTextProps) {
   const theme = useTheme();
   const t = useTranslation();
-  const styles = useMemo(() => createStyles(theme), [theme]);
   const content = raw ? children : t(message, values);
 
   return (
@@ -71,55 +65,53 @@ export function Text({
   );
 }
 
-function createStyles(theme: ReturnType<typeof useTheme>) {
-  return StyleSheet.create({
-    default: {
-      fontFamily: Fonts.medium,
-      fontSize: 16,
-      lineHeight: 24,
-      color: theme.text,
-    },
-    title: {
-      fontFamily: Fonts.semiBold,
-      fontSize: 48,
-      lineHeight: 52,
-      color: theme.text,
-    },
-    small: {
-      fontFamily: Fonts.medium,
-      fontSize: 14,
-      lineHeight: 20,
-      color: theme.text,
-    },
-    smallBold: {
-      fontFamily: Fonts.bold,
-      fontSize: 14,
-      lineHeight: 20,
-      color: theme.text,
-    },
-    subtitle: {
-      fontFamily: Fonts.semiBold,
-      fontSize: 32,
-      lineHeight: 44,
-      color: theme.text,
-    },
-    link: {
-      fontFamily: Fonts.medium,
-      lineHeight: 30,
-      fontSize: 14,
-      color: theme.text,
-    },
-    linkPrimary: {
-      fontFamily: Fonts.medium,
-      lineHeight: 30,
-      fontSize: 14,
-      color: theme.accent,
-    },
-    code: {
-      fontFamily: Fonts.mono,
-      fontWeight: Platform.select({ android: 700, default: 500 }),
-      fontSize: 12,
-      color: theme.text,
-    },
-  });
-}
+const styles = StyleSheet.create((theme) => ({
+  default: {
+    fontFamily: Fonts.medium,
+    fontSize: 16,
+    lineHeight: 24,
+    color: theme.text,
+  },
+  title: {
+    fontFamily: Fonts.semiBold,
+    fontSize: 48,
+    lineHeight: 52,
+    color: theme.text,
+  },
+  small: {
+    fontFamily: Fonts.medium,
+    fontSize: 14,
+    lineHeight: 20,
+    color: theme.text,
+  },
+  smallBold: {
+    fontFamily: Fonts.bold,
+    fontSize: 14,
+    lineHeight: 20,
+    color: theme.text,
+  },
+  subtitle: {
+    fontFamily: Fonts.semiBold,
+    fontSize: 32,
+    lineHeight: 44,
+    color: theme.text,
+  },
+  link: {
+    fontFamily: Fonts.medium,
+    lineHeight: 30,
+    fontSize: 14,
+    color: theme.text,
+  },
+  linkPrimary: {
+    fontFamily: Fonts.medium,
+    lineHeight: 30,
+    fontSize: 14,
+    color: theme.accent,
+  },
+  code: {
+    fontFamily: Fonts.mono,
+    fontWeight: Platform.select({ android: 700, default: 500 }),
+    fontSize: 12,
+    color: theme.text,
+  },
+}));

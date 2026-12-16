@@ -136,6 +136,18 @@ msgstr "Kažkas"
 msgid "text_styles"
 msgstr "Teksto stiliai"
 
+msgid "theme"
+msgstr "Išvaizda"
+
+msgid "theme_dark"
+msgstr "Tamsi"
+
+msgid "theme_light"
+msgstr "Šviesi"
+
+msgid "theme_system"
+msgstr "Sistemos"
+
 msgid "unmute"
 msgstr "Įjungti garsą"
 
