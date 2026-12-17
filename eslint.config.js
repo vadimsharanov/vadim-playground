@@ -35,4 +35,13 @@ module.exports = defineConfig([
       "@typescript-eslint/no-magic-numbers": ["error", { ignore: [0] }],
     },
   },
+  {
+    files: ["**/*-test.ts", "**/*-test.tsx", "jest.setup.ts"],
+    rules: {
+      "@typescript-eslint/no-magic-numbers": "off",
+      "@typescript-eslint/no-unsafe-assignment": "off",
+      "@typescript-eslint/no-floating-promises": "off",
+      "@typescript-eslint/consistent-type-imports": "off",
+    },
+  },
 ]);
