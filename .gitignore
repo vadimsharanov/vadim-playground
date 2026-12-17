@@ -40,6 +40,9 @@ package-lock.json
 
 example
 
+# tests
+coverage/
+
 # generated native folders
 /ios
 /android
