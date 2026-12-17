@@ -58,7 +58,9 @@
     "lint": "expo lint",
     "lingui:extract": "bun --bun lingui extract && bun run lingui:compile",
     "lingui:compile": "bun --bun lingui compile && bun scripts/generate-message-ids.ts",
-    "prebuild": "bun run expo prebuild"
+    "prebuild": "bun run expo prebuild",
+    "tsc": "tsc --noEmit",
+    "ci": "bun run tsc && bun run lint"
   },
   "private": true,
   "workspaces": [

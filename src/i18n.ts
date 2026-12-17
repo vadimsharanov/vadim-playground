@@ -9,7 +9,7 @@ import { messages as lt } from "@/locales/lt/messages.js";
 import type { MessageId } from "@/locales/message-id";
 
 const LOCALE_KEY = "locale";
-const DEFAULT_LOCALE = "en";
+export const DEFAULT_LOCALE = "en";
 
 export const APP_LOCALES = ["en", "lt"] as const;
 export type AppLocale = (typeof APP_LOCALES)[number];
