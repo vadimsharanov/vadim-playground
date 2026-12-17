@@ -17,10 +17,6 @@ import { Text } from "@/components/text";
 import { i18n } from "@/i18n";
 import { syncSystemChrome } from "@/lib/system-chrome";
 
-import "@/global.css";
-
-void SplashScreen.preventAutoHideAsync();
-
 function DefaultComponent({ children }: TransRenderProps) {
   return (
     <Text type="default" raw>
